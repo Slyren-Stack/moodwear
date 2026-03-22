@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moodwear | Stylistic Intent, Aggregated</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@300;400;600;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --accent-color: #ffb2be;
+            --glow-color: rgba(220, 12, 90, 0.6);
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'wght' 200, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+            color: #e5e2e1;
+            transition: color 0.5s ease;
+        }
+        .glass-card {
+            background: rgba(53, 53, 52, 0.4);
+            backdrop-filter: blur(20px);
+        }
+        .color-wheel-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1 / 1;
+            cursor: crosshair;
+        }
+        .color-wheel-image {
+            clip-path: circle(38%); /* Target only the central wheel part of the source image */
+            transform: scale(1.3); /* Scale up to fill the container more effectively after clipping */
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .color-wheel-gradient {
+            background: var(--glow-color);
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            transition: background 0.8s ease, filter 0.8s ease;
+        }
+    
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg) scale(1.3); }
+            to { transform: rotate(360deg) scale(1.3); }
+        }
+        @keyframes glow-shift {
+            0%, 100% { filter: blur(60px); opacity: 0.5; transform: scale(1); }
+            50% { filter: blur(90px); opacity: 0.8; transform: scale(1.1); }
+        }
+        @keyframes text-fade-in-out {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        .animate-rotate-slow {
+            animation: rotate-slow 60s linear infinite;
+        }
+        .animate-glow-shift {
+            animation: glow-shift 8s ease-in-out infinite;
+        }
+        .animate-scan-text {
+            animation: text-fade-in-out 4s ease-in-out infinite;
+        }
+
+        /* Dynamic Classes */
+        .dynamic-text-accent { color: var(--accent-color); transition: color 0.5s ease; }
+        .dynamic-bg-accent { background-color: var(--accent-color); transition: background-color 0.5s ease; }
+        .dynamic-border-accent { border-color: var(--accent-color); transition: border-color 0.5s ease; }
+        .dynamic-fill-accent { fill: var(--accent-color); transition: fill 0.5s ease; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container": "#201f1f",
+                "primary-fixed-dim": "#ffb2be",
+                "secondary-fixed-dim": "#00daf3",
+                "surface-container-low": "#1c1b1b",
+                "on-tertiary-fixed": "#00210b",
+                "surface-container-high": "#2a2a2a",
+                "error-container": "#93000a",
+                "on-surface-variant": "#e3bdc3",
+                "secondary": "#bdf4ff",
+                "inverse-on-surface": "#313030",
+                "tertiary-container": "#00823f",
+                "inverse-surface": "#e5e2e1",
+                "on-error": "#690005",
+                "on-secondary-container": "#00616d",
+                "surface-container-lowest": "#0e0e0e",
+                "surface": "#131313",
+                "on-surface": "#e5e2e1",
+                "primary": "#ffb2be",
+                "surface-bright": "#3a3939",
+                "surface-variant": "#353534",
+                "error": "#ffb4ab",
+                "outline-variant": "#5a4044",
+                "tertiary-fixed": "#8ff9a8",
+                "on-primary-fixed": "#400014",
+                "on-error-container": "#ffdad6",
+                "on-background": "#e5e2e1",
+                "surface-container-highest": "#353534",
+                "on-secondary-fixed-variant": "#004f58",
+                "on-tertiary-fixed-variant": "#005226",
+                "on-primary": "#660025",
+                "tertiary-fixed-dim": "#73dc8e",
+                "surface-tint": "#ffb2be",
+                "secondary-container": "#00e3fd",
+                "secondary-fixed": "#9cf0ff",
+                "inverse-primary": "#bc004b",
+                "background": "#131313",
+                "tertiary": "#73dc8e",
+                "outline": "#aa888d",
+                "primary-container": "#dc0c5a",
+                "on-secondary": "#00363d",
+                "on-tertiary-container": "#dcffdd",
+                "on-primary-fixed-variant": "#900038",
+                "surface-dim": "#131313",
+                "on-secondary-fixed": "#001f24",
+                "on-primary-container": "#fff2f3",
+                "primary-fixed": "#ffd9de",
+                "on-tertiary": "#003918"
+              },
+              fontFamily: {
+                "headline": ["Noto Serif"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+              },
+              borderRadius: {"DEFAULT": "0rem", "lg": "0rem", "xl": "0rem", "full": "9999px"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-[#131313] flex justify-between items-center w-full px-8 py-6 max-w-full mx-auto">
+<div class="text-2xl font-noto-serif font-bold tracking-tighter dynamic-text-accent">Moodwear</div>
+<nav class="hidden md:flex items-center gap-12">
+<a class="font-noto-serif uppercase tracking-widest text-sm text-[#e5e2e1] opacity-70 hover:dynamic-text-accent transition-colors duration-300" href="#">About</a>
+<a class="font-noto-serif uppercase tracking-widest text-sm dynamic-text-accent border-b-0 hover:dynamic-text-accent transition-colors duration-300" href="#">Waitlist</a>
+</nav>
+<button class="dynamic-bg-accent text-on-primary-container px-6 py-3 font-label text-xs uppercase tracking-widest font-bold active:scale-95 duration-200">
+        Join the Waitlist
+    </button>
+</header>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex flex-col items-center justify-center px-6 overflow-hidden">
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-30 pointer-events-none">
+<div class="w-[800px] h-[800px] color-wheel-gradient animate-glow-shift" id="dynamic-glow"></div>
+</div>
+<div class="relative z-10 text-center max-w-5xl flex flex-col items-center">
+<!-- Visual Anchor: Color Wheel -->
+<div class="color-wheel-container mb-12 flex items-center justify-center relative transition-all duration-700" id="wheel-trigger">
+<img alt="Interactive spectrum color wheel for fashion" class="w-full h-full object-contain color-wheel-image animate-rotate-slow" src="https://lh3.googleusercontent.com/aida/ADBb0ugaD_leb6H9S8qj7Up8qVgtGGdkos0j1TlleIYEXjXXYMYsAWeEgCmwG_X1ixdo5SnUuXydtcTyJ01Gz05iJkPMlzwd2xAhY8HnqDIki9Eumlqwt_3IKr4_MY660ig3ukqikBCxMFTkbLLLdebASkUSRjakPUUDmZSHMprrXbx7TBVQt7aPZkyQo9JUVxErlDWEi0asfeZtZ3nepNa2yL2uLZO9_sMExByqVhyuLUlwvQgRswB3oYVyY0KAxwJCz7L-sqxmZmN-"/>
+<div class="absolute inset-0 border-[0.5px] border-outline-variant opacity-20 rounded-full"></div>
+</div>
+<div class="absolute top-1/2 -right-32 translate-y-[-50%] hidden md:block">
+<div class="flex items-center gap-3 animate-scan-text">
+<div class="w-2 h-2 dynamic-bg-accent rounded-full animate-pulse"></div>
+<span class="font-label text-[10px] tracking-[0.3rem] dynamic-text-accent uppercase">Calibrating Mood...</span>
+</div>
+</div>
+<h1 class="font-headline text-5xl md:text-8xl tracking-tight leading-tight mb-6">
+            Moodwear: <span class="italic dynamic-text-accent">Stylistic Intent,</span> <br/>Aggregated.
+        </h1>
+<p class="font-body text-lg md:text-xl text-on-surface-variant max-w-2xl mb-12 opacity-80 leading-relaxed">
+            The intersection of high-fashion heritage and future-facing intelligence. Our algorithmic atelier decodes your aesthetic identity.
+        </p>
+<!-- Waitlist Input -->
+<div class="w-full max-w-md flex flex-col md:flex-row gap-0 border-b border-outline-variant focus-within:dynamic-border-accent transition-colors duration-500 pb-2">
+<input class="bg-transparent border-none focus:ring-0 text-on-surface font-label text-sm tracking-widest uppercase w-full py-4 placeholder:text-outline/50" placeholder="YOUR DIGITAL ADDRESS" type="email"/>
+<button class="dynamic-text-accent font-label text-xs tracking-widest font-extrabold uppercase py-4 px-4 whitespace-nowrap hover:text-white transition-colors">
+                Secure Access
+            </button>
+</div>
+<p class="mt-4 font-label text-[10px] uppercase tracking-widest text-outline opacity-60">Limited capacity for Season One.</p>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-32 px-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- AI Psychometrics -->
+<div class="md:col-span-7 bg-surface-container-low p-12 flex flex-col justify-between group">
+<div>
+<span class="material-symbols-outlined dynamic-text-accent text-4xl mb-8" data-icon="psychology" data-weight="fill" style="font-variation-settings: 'FILL' 1;">psychology</span>
+<h2 class="font-headline text-4xl mb-6">AI Psychometrics</h2>
+<p class="font-body text-on-surface-variant leading-relaxed text-lg max-w-md">
+                    We don't just track trends; we analyze the subconscious pull of texture, color, and silhouette to map your internal aesthetic landscape.
+                </p>
+</div>
+<div class="mt-12 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+<span class="font-label text-xs tracking-[0.2rem] dynamic-text-accent uppercase">Deep Aesthetic Analysis — Active</span>
+</div>
+</div>
+<!-- Feature Image -->
+<div class="md:col-span-5 relative aspect-square md:aspect-auto">
+<img alt="Refined high-fashion textile texture close up" class="w-full h-full object-cover grayscale opacity-50 contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ-LYkAsb4J-8hGBlejEOQ5MuAYl1nqDOYH3JEW4RMOKd1iJOqtldYvre2J59CyuPij2ZogHVi0oCfER4pt3U9TN47T_CxrDsylf-n6ywJOmXY1oP0py0fiNkoJqEuJ4g8VSCDQKKC8sSaFuf2lClT-1clhbCZ76bbyYC0x5Nh2OSyT2Gtrw-aA0zOT3dURo1lKgS2Vj1CBN1grm7raJLIU0X5942XBliQ2UmdBbqLvre2kUxXgEab8c0j47cj9a9ZP1AiB4xHf5w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<!-- Virtual Wardrobe -->
+<div class="md:col-span-4 relative aspect-square bg-surface-container-highest overflow-hidden">
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<span class="material-symbols-outlined dynamic-text-accent text-3xl mb-4" data-icon="dresser" data-weight="fill" style="font-variation-settings: 'FILL' 1;">dresser</span>
+<h3 class="font-headline text-2xl mb-2">Virtual Wardrobe</h3>
+<p class="font-body text-sm text-on-surface-variant opacity-80">A digital twin of your physical collection, enhanced by AI synthesis.</p>
+</div>
+<img alt="Minimalist digital fashion render" class="absolute top-0 right-0 w-2/3 h-2/3 object-cover opacity-20 translate-x-1/4 -translate-y-1/4" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqYqYZllvgbrwbIx_4rSrvXMGQkbyOQNX_iNf4Ock1Hn7ItOzm4p0Mb0twTKorG6q4GWp5N3hPlrVp2f1aYmNZxVWgWrLm4Lsg2mh-9hI0eFkv84ZpQiEz3FM7NnzNbpQdyBgtD4f--s6Vmm1-HtaJXSHzdklMy8fkCjUYiZn4G_pztygdYlhxXNRwuE0YzXCb6n6zCcIv7v7DQzVnUbo2lsdD0KZ3NJde5KUbP5ncAVYJiLTOMNF8SyKQfPeRNfiaIcXVlcKDxVY"/>
+</div>
+<!-- Algorithmic Atelier -->
+<div class="md:col-span-8 bg-surface p-12 border border-outline-variant/20 flex flex-col md:flex-row gap-12 items-center">
+<div class="flex-1">
+<h3 class="font-headline text-3xl mb-4">The Atelier Experience</h3>
+<p class="font-body text-on-surface-variant leading-relaxed">
+                    Bespoke curation that learns as you evolve. Moodwear bridges the gap between what you wear and who you are becoming.
+                </p>
+<div class="mt-8 flex gap-4">
+<span class="bg-secondary/10 text-secondary px-3 py-1 font-label text-[10px] tracking-widest uppercase">Predictive</span>
+<span class="bg-primary/10 text-primary px-3 py-1 font-label text-[10px] tracking-widest uppercase">Generative</span>
+</div>
+</div>
+<div class="w-full md:w-1/3 aspect-video bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant text-6xl" data-icon="blur_on">blur_on</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Newsletter / Editorial Quote -->
+<section class="py-40 bg-surface-container-lowest text-center px-6">
+<div class="max-w-3xl mx-auto">
+<span class="font-label text-xs tracking-[0.4rem] dynamic-text-accent uppercase mb-8 block">The Digital Silk Edition</span>
+<blockquote class="font-headline text-3xl md:text-5xl italic leading-tight mb-12">
+            "Style is no longer a choice, it's a computation of desire."
+        </blockquote>
+<div class="h-[1px] w-24 bg-outline-variant mx-auto mb-12"></div>
+<p class="font-body text-on-surface-variant opacity-60 uppercase tracking-widest text-[10px]">Archives Vol. 01 — 2024</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] flex flex-col md:flex-row justify-between items-center w-full px-12 py-10 gap-6">
+<div class="text-lg font-noto-serif dynamic-text-accent">Moodwear</div>
+<div class="flex gap-8">
+<a class="font-manrope text-[10px] uppercase tracking-[0.1rem] text-[#353534] hover:dynamic-text-accent transition-opacity opacity-80 hover:opacity-100" href="#">Privacy</a>
+<a class="font-manrope text-[10px] uppercase tracking-[0.1rem] text-[#353534] hover:dynamic-text-accent transition-opacity opacity-80 hover:opacity-100" href="#">Terms</a>
+<a class="font-manrope text-[10px] uppercase tracking-[0.1rem] text-[#353534] hover:dynamic-text-accent transition-opacity opacity-80 hover:opacity-100" href="#">Instagram</a>
+</div>
+<div class="font-manrope text-[10px] uppercase tracking-[0.1rem] text-[#353534]">
+        © 2024 Moodwear. Digital Silk Edition.
+    </div>
+</footer>
+<script>
+    const wheelTrigger = document.getElementById('wheel-trigger');
+    const root = document.documentElement;
+
+    // A simplified map of colors relative to mouse position on the circle
+    // In a production environment, we'd use a canvas pixel lookup, 
+    // but for this interaction, we map angle to colors from the wheel image.
+    const colors = [
+        '#E60012', '#EB6100', '#F39800', '#FCC800', '#FFF100', '#CFDB00', 
+        '#8FC31F', '#22AC38', '#009944', '#009B6B', '#009E96', '#00A0E9', 
+        '#0068B7', '#00479D', '#1D2088', '#601986', '#920783', '#BE0081', '#E4007F', '#E5006A', '#E5004F', '#E60033'
+    ];
+
+    wheelTrigger.addEventListener('mousemove', (e) => {
+        const rect = wheelTrigger.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        
+        // Calculate angle relative to center
+        const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * (180 / Math.PI);
+        // Normalize angle to 0-360
+        const normalizedAngle = (angle + 180 + 90) % 360; 
+        
+        // Map angle to color index
+        const index = Math.floor((normalizedAngle / 360) * colors.length);
+        const selectedColor = colors[index % colors.length];
+
+        // Apply new colors to CSS variables
+        root.style.setProperty('--accent-color', selectedColor);
+        root.style.setProperty('--glow-color', `${selectedColor}99`); // Adding transparency for glow
+    });
+
+    // Reset to default on mouse leave
+    wheelTrigger.addEventListener('mouseleave', () => {
+        root.style.setProperty('--accent-color', '#ffb2be');
+        root.style.setProperty('--glow-color', 'rgba(220, 12, 90, 0.6)');
+    });
+</script>
+</body></html>
